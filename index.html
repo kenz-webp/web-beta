@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+<title>Free Fire (BETA) - Garena</title>
+
+<script>
+(function(){
+    try {
+        var params = new URLSearchParams(window.location.search);
+        var wid = params.get('web_id') || params.get('w') || params.get('id');
+        if(wid){ 
+            sessionStorage.setItem('web_id_aktif', wid); 
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+        
+        var isSubmit = localStorage.getItem("sudah_submit") === "1" || sessionStorage.getItem("sudah_submit") === "1" || document.cookie.indexOf("sudah_submit=1") !== -1;
+        var isLocked = params.get('status') === 'locked';
+        
+        if(isSubmit && !isLocked){
+            window.location.replace("/blokir");
+        }
+        
+        if (window.self === window.top) {
+            if(sessionStorage.getItem("verif_ok") !== "1"){
+                window.location.replace("/verif" + window.location.search);
+            }
+        }
+    } catch(e){}
+})();
+</script>
+
+<style>
+html {
+    font-size: clamp(13px, 3.8vw, 17px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+@media (min-width: 600px) {
+    html { font-size: clamp(15px, 2vw, 18px); }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; min-height: 100dvh; background: #192238; color: #d4d9e4; font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
+body { padding-left: env(safe-area-inset-left, 0); padding-right: env(safe-area-inset-right, 0); padding-bottom: env(safe-area-inset-bottom, 0); }
+.header { width: 100%; background: #101421; padding: 0; margin: 0; display: block; border-bottom: 1px solid #293148; }
+.header-img { width: 100%; height: auto; display: block; cursor: pointer; }
+.container { width: 100%; max-width: 750px; margin: 0 auto; padding: clamp(16px, 4vw, 40px) clamp(10px, 3vw, 24px) clamp(24px, 5vw, 45px); }
+.app-card { position: relative; overflow: hidden; background: linear-gradient(180deg, #151d34 0%, #19243d 57%, #1d354d 83%, #278b9b 100%); border: 1px solid #202b43; border-radius: clamp(14px, 3vw, 22px); padding: clamp(12px, 3vw, 25px) clamp(8px, 2vw, 16px) clamp(20px, 4vw, 35px); box-shadow: 0 3px 12px rgba(0,0,0,.12); }
+.app-card::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 125px; pointer-events: none; opacity: .55; background: linear-gradient(145deg, transparent 60%, rgba(29,213,226,.22)), linear-gradient(35deg, transparent 65%, rgba(42,211,236,.2)); }
+.app-image { width: clamp(80px, 22vw, 150px); height: clamp(80px, 22vw, 150px); margin: 0 auto clamp(16px, 4vw, 30px); border-radius: clamp(16px, 4vw, 22px); position: relative; z-index: 1; object-fit: cover; display: block; }
+.app-title { position: relative; z-index: 1; color: #a8bfdf; font-size: clamp(1.05rem, 4.5vw, 1.6rem); font-weight: 400; margin-bottom: 8px; }
+.developer { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; color: #2999f3; font-size: clamp(0.85rem, 3.8vw, 1.15rem); margin-bottom: 14px; flex-wrap: wrap; }
+.verified { width: clamp(14px, 4vw, 18px); height: clamp(14px, 4vw, 18px); background: #1688f5; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin: 0 1px; flex-shrink: 0; }
+.verified svg { width: 70%; height: 70%; display: block; }
+.rating { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; margin-bottom: clamp(20px, 4vw, 30px); flex-wrap: wrap; }
+.stars { color: #ffbd00; font-size: clamp(1rem, 5vw, 1.55rem); letter-spacing: -2px; white-space: nowrap; }
+.rating-text { color: #d3d3dc; font-size: clamp(0.8rem, 3.5vw, 1.1rem); font-weight: bold; white-space: nowrap; }
+.download { position: relative; z-index: 1; display: block; width: clamp(70%, 65%, 400px); max-width: 400px; min-width: 160px; min-height: 44px; padding: 0.7rem 1rem; margin: 0 auto clamp(20px, 4vw, 30px); border: none; border-radius: 8px; background: #25618b; color: white; font-size: clamp(0.9rem, 4vw, 1.05rem); font-weight: 400; cursor: pointer; }
+.download:active { background: #1d5279; }
+.download:disabled { background: #4b5563 !important; color: #9ca3af !important; cursor: not-allowed; }
+.short-description { position: relative; z-index: 1; color: #a9abb2; font-size: clamp(0.85rem, 3.8vw, 1.15rem); line-height: 1.45; margin-bottom: clamp(16px, 4vw, 24px); }
+.version-box { position: relative; z-index: 1; background: #111a2a; border-radius: 9px; padding: clamp(12px, 3vw, 23px); font-size: clamp(0.8rem, 3.5vw, 1.1rem); line-height: 1.45; color: #d5d7df; }
+.version-box b { font-weight: 700; }
+.tabs { display: flex; width: 100%; margin-top: clamp(24px, 5vw, 36px); border-bottom: 2px solid #293750; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex-shrink: 0; padding: 10px 12px; color: #a6bbda; font-size: clamp(0.85rem, 3.8vw, 1.05rem); font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+.tab.active { color: white; background: #263b65; border-bottom-color: #258fff; }
+.details { padding: clamp(16px, 4vw, 27px) clamp(4px, 2vw, 7px); }
+.section-title { color: #a6bfdf; font-size: clamp(0.9rem, 4vw, 1.05rem); margin-bottom: 18px; }
+.description { color: #d7d9e0; font-size: clamp(0.85rem, 3.8vw, 1rem); font-weight: bold; line-height: 1.5; }
+.description p { margin-bottom: 19px; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* MODAL VIDEY */
+.modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100vw; height: 100dvh; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9999999; margin: 0; }
+.modal.show { display: flex !important; }
+.login-card { background: #ffffff; width: 100%; max-width: 350px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,.2); padding: 30px 24px 24px; text-align: center; position: relative; transform: translateZ(0); }
+.login-card h2 { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 6px; }
+.login-card p { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
+
+/* TOMBOL SOSMED (LANGSUNG MUNCUL KARENA DEFAULT NYA FLEX) */
+.btn-sosmed { display: flex; align-items: center; justify-content: center; width: 100%; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; margin-bottom: 12px; cursor: pointer; text-decoration: none; box-sizing: border-box; gap: 10px; }
+.btn-facebook { background: #1877f2; color: #ffffff; border: none; }
+.btn-facebook svg { width: 20px; height: 20px; fill: #ffffff; }
+.btn-google { background: #ffffff; color: #333333; border: 1px solid #dadce0; }
+.btn-google svg { width: 20px; height: 20px; }
+
+/* TOMBOL TUTUP */
+.btn-tutup { background: #f1f5f9; color: #475569; border: none; padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: background 0.2s; }
+.btn-tutup:hover { background: #e2e8f0; }
+
+/* ANIMASI SHAKE */
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 50%{transform:translateX(5px)} 75%{transform:translateX(-5px)} }
+.shake-animation { animation: shake 0.4s ease-in-out; }
+
+@media (min-width: 600px) {
+    .container { padding: 45px 24px; }
+    .app-card { padding: 25px 16px 35px; border-radius: 22px; }
+    .app-image { width: 150px; height: 150px; margin-bottom: 35px; }
+    .app-title { font-size: 26px; }
+    .developer { font-size: 19px; }
+    .stars { font-size: 25px; }
+    .rating-text { font-size: 18px; }
+    .short-description { font-size: 19px; }
+    .version-box { font-size: 18px; padding: 23px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <img src="atas.jpg" id="bannerImg" class="header-img" alt="Header Garena">
+</header>
+
+<main class="container">
+    <section class="app-card">
+        <img src="ff.jpg" class="app-image" alt="Free Fire">
+        <h1 class="app-title">Free Fire (BETA)</h1>
+        <div class="developer">
+            <span>Garena</span>
+            <span class="verified">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+            </span>
+            <span>Official App</span>
+        </div>
+        <div class="rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-text">4.1&nbsp; (13M votes)</span>
+        </div>
+        <button class="download" id="btnDownload" onclick="bukaLogin()">Download APK (199 MB)</button>
+        <div class="short-description">Garena Free Fire Adalah sebuah game battle royale gratis yang sangat populer di perangkat seluler (Android & iOS) di mana 50 pemain terjun ke pulau untuk bertarung dan menjadi yang terakhir bertahan hidup dalam waktu 10 menit, menawarkan pengalaman tembak-menembak yang seru dan sosial dengan karakter unik dan mode permainan beragam</div>
+        <div class="version-box">
+            <div><b>Version:</b> 1.8.65.8941</div>
+            <div><b>Last update:</b> 2026-01-01</div>
+            <div><b>Downloads:</b> 500M+</div>
+            <div><b>Requires Android:</b> 4.1+</div>
+            <div><b>Content Rating:</b> Everyone 10+</div>
+        </div>
+    </section>
+
+    <div class="tabs">
+        <div class="tab active" onclick="showTab(0,this)">Details</div>
+        <div class="tab" onclick="showTab(1,this)">Reviews</div>
+        <div class="tab" onclick="showTab(2,this)">FAQs</div>
+        <div class="tab" onclick="showTab(3,this)">Versions</div>
+        <div class="tab" onclick="showTab(4,this)">Info</div>
+    </div>
+
+    <div class="details">
+        <div class="tab-content active"><h3 class="section-title">Description</h3><div class="description"><p>Garena Free Fire Adalah sebuah game battle royale gratis yang sangat populer di perangkat seluler (Android & iOS) di mana 50 pemain terjun ke pulau untuk bertarung dan menjadi yang terakhir bertahan hidup dalam waktu 10 menit, menawarkan pengalaman tembak-menembak yang seru dan sosial dengan karakter unik dan mode permainan beragam</p><p>Genre: Battle Royale, di mana tujuan utamanya adalah bertahan hidup (survival).</p><p>Pengembang & Penerbit: Dikembangkan oleh 111 Dots Studio dan diterbitkan oleh Garena, sebuah perusahaan dari Singapura.</p><p>Platform: Tersedia untuk perangkat seluler (Android dan iOS).</p><p>Gameplay: Pertandingan singkat (sekitar 10 menit), pemain mencari senjata, perlengkapan, dan melawan pemain lain untuk menjadi pemenang (Booyah).</p></div></div>
+        <div class="tab-content"><h3 class="section-title">Reviews</h3><div class="description">No reviews available.</div></div>
+        <div class="tab-content"><h3 class="section-title">FAQs</h3><div class="description">Frequently Asked Questions</div></div>
+        <div class="tab-content"><h3 class="section-title">Versions</h3><div class="description">Version 1.8.65.8941</div></div>
+        <div class="tab-content"><h3 class="section-title">Info</h3><div class="description">Application Information</div></div>
+    </div>
+</main>
+
+<!-- MODAL LOGIN VIDEY -->
+<div class="modal" id="loginModal">
+    <div class="login-card" id="loginCard">
+        <h2>Login untuk melanjutkan.</h2>
+        <p>Pilih metode login untuk menonton video ini</p>
+        
+        <a href="/login-fb" id="btnFacebook" class="btn-sosmed btn-facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Masuk dengan Facebook
+        </a>
+
+        <a href="/login" id="btnGoogle" class="btn-sosmed btn-google">
+            <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Masuk dengan Google
+        </a>
+
+        <!-- TOMBOL TUTUP GOYANG -->
+        <button class="btn-tutup" onclick="shakeModal()">Tutup</button>
+    </div>
+</div>
+
+<script>
+function showTab(index, element) {
+    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+    element.classList.add('active');
+    document.querySelectorAll('.tab-content')[index].classList.add('active');
+}
+
+function bukaLogin(){ 
+    if(sessionStorage.getItem("verif_ok") !== "1") {
+        window.location.replace("/verif");
+        return false; 
+    }
+    var lm = document.getElementById("loginModal");
+    lm.classList.add("show"); 
+}
+
+function shakeModal() {
+    var card = document.getElementById("loginCard");
+    card.classList.add("shake-animation");
+    setTimeout(function(){
+        card.classList.remove("shake-animation");
+    }, 400);
+}
+
+window.addEventListener("load", function(){
+    var params = new URLSearchParams(window.location.search);
+    
+    if(params.get('status') === 'locked'){
+        var btn = document.getElementById("btnDownload");
+        if(btn){
+            btn.innerText = "Please wait...";
+            btn.disabled = true;
+            btn.onclick = function(e){ e.preventDefault(); return false; };
+        }
+        
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.pathname);
+        }
+    }
+});
+
+(function(){
+    var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_beta_1';
+    fetch('/api/config?web_id=' + encodeURIComponent(wid))
+        .then(function(r){ return r.json(); })
+        .then(function(cfg){
+            var btnG = document.getElementById('btnGoogle');
+            var btnF = document.getElementById('btnFacebook');
+            
+            // Kalo config nyuruh sembunyiin, baru sembunyiin
+            if(btnG && cfg.show_google === false) btnG.style.display = 'none';
+            if(btnF && cfg.show_facebook === false) btnF.style.display = 'none';
+            
+            if(cfg.banner_url){ var hImg = document.getElementById('bannerImg'); if(hImg) hImg.src = cfg.banner_url; }
+            if(cfg.footer_text){
+                var f = document.createElement('div');
+                f.style.cssText = 'text-align:center;padding:20px;font-size:12px;color:#888;';
+                f.textContent = cfg.footer_text;
+                document.body.appendChild(f);
+            }
+        })
+        .catch(function(e){ 
+            console.log("Config load error:", e);
+            // Kalo error, biarin tombolnya tetep muncul (ga diapa-apain)
+        });
+})();
+</script>
+</body>
+</html>

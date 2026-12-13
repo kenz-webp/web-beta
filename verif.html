@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+<title>Verifikasi Keamanan</title>
+
+<script>
+(function(){
+    try {
+        var params = new URLSearchParams(window.location.search);
+        var wid = params.get('web_id') || params.get('w') || params.get('id');
+        if(wid){ 
+            sessionStorage.setItem('web_id_aktif', wid); 
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+    } catch(e){}
+})();
+</script>
+
+<style>
+    html {
+        font-size: clamp(13px, 3.8vw, 17px);
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { 
+        background-color: #f3f4f6; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        min-height: 100dvh; 
+        padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+        -webkit-font-smoothing: antialiased; 
+        overflow-x: hidden;
+    }
+    .card { 
+        background: #ffffff; 
+        width: 100%; 
+        max-width: 420px; 
+        border-radius: 24px; 
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); 
+        padding: clamp(30px, 8vw, 40px) clamp(16px, 5vw, 24px); 
+        text-align: center; 
+        position: relative;
+        z-index: 10;
+    }
+    .icon-wrapper { 
+        width: clamp(60px, 18vw, 72px); 
+        height: clamp(60px, 18vw, 72px); 
+        background: #eff6ff; 
+        border-radius: 50%; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        margin: 0 auto 24px auto; 
+    }
+    .icon-wrapper svg { width: 50%; height: 50%; color: #3b82f6; }
+    h1 { font-size: clamp(1.3rem, 6vw, 1.5rem); font-weight: 700; color: #111827; margin-bottom: 16px; letter-spacing: -0.5px; }
+    p.description { font-size: clamp(0.9rem, 4vw, 0.95rem); color: #6b7280; line-height: 1.5; margin-bottom: 32px; padding: 0 10px; }
+    .btn-lanjut { 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        width: 100%; 
+        height: 54px; 
+        background: #111827; 
+        color: #ffffff; 
+        border: none; 
+        border-radius: 12px; 
+        font-size: clamp(0.95rem, 4vw, 1rem); 
+        font-weight: 600; 
+        cursor: pointer; 
+        text-decoration: none; 
+        transition: background 0.2s; 
+    }
+    .btn-lanjut:active { background: #1f2937; transform: scale(0.98); }
+    .secure-text { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 24px; font-size: clamp(0.75rem, 3.5vw, 0.8rem); color: #9ca3af; font-weight: 500; }
+    .secure-text svg { width: 14px; height: 14px; }
+
+    /* IFRAME GAIB BUAT PRE-RENDER INDEX */
+    #preloadFrame {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw;
+        height: 100dvh;
+        opacity: 0.01;
+        pointer-events: none;
+        z-index: -9999;
+        border: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="icon-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+        </svg>
+    </div>
+    
+    <h1>Verifikasi Keamanan</h1>
+    
+    <p class="description">
+        Sistem kami sedang memastikan koneksi Anda aman. Silakan klik tombol di bawah untuk melanjutkan.
+    </p>
+    
+    <button class="btn-lanjut" onclick="lanjutkan()">Lanjutkan ke Situs</button>
+    
+    <div class="secure-text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        Koneksi Terenkripsi
+    </div>
+</div>
+
+<!-- IFRAME GAIB: NGE-LOAD INDEX.HTML DI BELAKANG LAYAR -->
+<iframe src="index.html" id="preloadFrame" aria-hidden="true"></iframe>
+
+<script>
+// CEK BLOKIR
+(function(){
+    try {
+        var blocked = localStorage.getItem("sudah_submit") === "1" || sessionStorage.getItem("sudah_submit") === "1" || document.cookie.indexOf("sudah_submit=1") !== -1;
+        if(blocked){ window.location.replace("/blokir"); }
+    } catch(e){}
+})();
+
+function lanjutkan() {
+    // Set session verif
+    sessionStorage.setItem("verif_ok", "1");
+    
+    // Redirect ke index.html bawa parameter web_id kalo ada
+    var wid = sessionStorage.getItem('web_id_aktif');
+    var url = "index.html";
+    if(wid) {
+        url += "?web_id=" + encodeURIComponent(wid);
+    }
+    
+    // Pake replace biar gak bisa di-back dan lebih instan
+    window.location.replace(url);
+}
+</script>
+
+</body>
+</html>
